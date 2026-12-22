@@ -1,8 +1,8 @@
 <div align="center">
 
-# 🔗 URL Shortener
+# URL Shortener
 
-**Simple, fast, and self-hosted URL shortener built with Go.**
+A simple, self-hosted URL shortener written in Go.
 
 [![Go](https://img.shields.io/badge/Go-1.27+-00ADD8?style=flat&logo=go&logoColor=white)](https://go.dev)
 [![SQLite](https://img.shields.io/badge/SQLite-003B57?style=flat&logo=sqlite&logoColor=white)](https://sqlite.org)
@@ -12,42 +12,41 @@
 
 ---
 
-## ✨ Features
+## Overview
 
-- 🔗 **Shorten URLs** — random 5-character code or your own custom code
-- ⚡ **Instant redirect** — via `/r/{code}`
-- 📋 **Manage links** — list, edit (URL + code), delete
-- 🎨 **Clean UI** — Tailwind CSS + Remixicon
-- 💾 **Persistent** — SQLite, data survives restart
-- 🪶 **Zero dependencies** — pure Go, no CGO
+A lightweight URL shortener with a small web interface. Built with Go's standard `net/http`, SQLite for persistence, and a minimal frontend using Tailwind CDN. No external framework, no CGO — just the standard library and one SQLite driver.
 
-## 🛠 Tech Stack
+## Features
 
-| Layer | Tech |
-|-------|------|
-| Backend | Go (`net/http`) |
+- Shorten URLs with a random 5-character code or a custom code
+- Redirect via `/r/{code}`
+- View, edit (URL and code), and delete existing links
+- Persistent storage with SQLite
+- Clean single-page UI
+
+## Tech Stack
+
+| Layer    | Tech                          |
+|----------|-------------------------------|
+| Backend  | Go (`net/http`)               |
 | Database | SQLite (`modernc.org/sqlite`) |
-| Frontend | HTML + Tailwind CDN + Remixicon |
+| Frontend | HTML, Tailwind CDN, Remixicon |
 
-## 🚀 Run Locally
+## Getting Started
 
 ```bash
-# Clone
 git clone https://github.com/MastayY/url-shortener.git
 cd url-shortener
-
-# Install deps
 go mod download
-
-# Run
 go run main.go
 ```
 
-Open **http://localhost:8080**
+Then open [http://localhost:8080](http://localhost:8080).
 
-## 📡 API
+## API Reference
 
 ### `POST /shorten`
+
 Create a short link.
 
 ```json
@@ -58,13 +57,16 @@ Create a short link.
 ```
 
 ### `GET /r/{code}`
+
 Redirect to the original URL.
 
 ### `GET /api/links`
-List all links.
+
+Return all links as a JSON array.
 
 ### `PUT /api/links/{code}`
-Update URL and/or code.
+
+Update the URL and/or code of an existing link.
 
 ```json
 {
@@ -74,9 +76,10 @@ Update URL and/or code.
 ```
 
 ### `DELETE /api/links/{code}`
-Delete a link.
 
-## 📁 Project Structure
+Delete a link by its code.
+
+## Project Structure
 
 ```
 url-shortener/
@@ -89,6 +92,6 @@ url-shortener/
 └── README.md
 ```
 
-## 📝 License
+## License
 
 MIT
